@@ -1,32 +1,33 @@
 # Debren electricity alerts
 
-Get an email when [ERM Zapad’s published schedule](https://info.ermzapad.bg/webint/vok/avplan.php?PLAN=FYI) lists a planned power cut for **tomorrow in Debren (Дебрен), Bulgaria**. Each alert gives the affected location, the scheduled hours, and a link to the utility. The notices describe planned work; actual outages and emergency interruptions may differ.
+## The problem
 
-## Install on Home Assistant OS
+Residents of Debren (Дебрен), Bulgaria, need advance notice to plan around power cuts. ERM Zapad publishes dated PDFs covering many towns and villages. To find out whether their street may be affected tomorrow, a resident has to find the right document, look for Debren, and check again if the utility revises the hours. [ERM Zapad’s planned outage notices](https://info.ermzapad.bg/webint/vok/avplan.php?PLAN=FYI)
 
-1. Open **Settings → Apps → Install app → ⋮ → Repositories** and add `https://github.com/Adelin-Pachedzhiev/Electricity-cut-notifier`.
-2. Install **Debren electricity alerts**. Home Assistant builds it on your device (amd64 or aarch64).
-3. Leave **Preview** on, select **Start**, and open **Log**. This checks tomorrow’s notices without email credentials. The app exits after each check, so seeing it stopped afterward is expected.
-4. When ready to send, configure SMTP and the recipients, disable preview, and add the [twice-daily Home Assistant automation](debren/DOCS.md). Set Home Assistant’s time zone to **Europe/Sofia**.
+## How the notifier works
 
-For local installation, copy the `debren/` directory to `/addons/debren/`, reload the app store, and install from **Local apps**.
+1. A Home Assistant automation starts the Python checker at **08:00 and 18:00 Bulgarian time**. It selects notices dated tomorrow and downloads their PDFs one at a time.
+2. The checker reads the location and scheduled hours, matching **Дебрен** as a whole word so **Дебрене** is excluded. It reuses the parsed result when a PDF is unchanged.
+3. It compares the resulting schedule with the last email sent to each recipient. The first match triggers a Bulgarian email with the affected area, hours, and utility link. A revised schedule triggers a correction. A missing or unreadable document leaves the previous alert in place.
 
-## When will I get an email?
+For example, if the morning notice lists part of Debren from 09:00 to 12:00, recipients get one email. If the evening notice extends the work to 14:00, they get the revised hours. If nothing changes, there is no second email. These alerts cover planned work. A notice first published after the last check of the day can be missed.
 
-| What happens | What the notifier does |
-| --- | --- |
-| The 08:00 check finds a cut for tomorrow | Sends the first alert to each recipient. |
-| The 18:00 check finds a late notice or revised hours | Sends a first alert or the updated schedule. Recipients who already received the same schedule get no repeat. |
-| A readable revision removes the last Debren entry | Sends an update to people who received the earlier alert. |
-| A document is missing or unreadable | Reports the issue in the app log and preserves the last delivered schedule. |
+## Installation on Home Assistant OS
 
-The automation also checks after a Home Assistant restart from 08:00 onward. Notices first published after the last check of the day can be missed.
+1. Open **Settings → Apps → Install app → ⋮ → Repositories**.
+2. Add `https://github.com/Adelin-Pachedzhiev/Electricity-cut-notifier`.
+3. Select **Debren electricity alerts** and choose **Install**. Home Assistant builds the app on your device (amd64 or aarch64).
 
-## Credentials and delivery history
+For a local installation, copy the repository’s `debren/` directory to `/addons/debren/`, reload the app store, and install from **Local apps**.
 
-Enter mail credentials locally in the app’s Configuration tab. Use a dedicated alerts mailbox and a revocable SMTP credential. Home Assistant masks the password in the UI and makes it readable to the app at runtime. Keep app backups encrypted.
+## How to use it
 
-Downloaded PDFs are temporary. The app stores parsed matches and each recipient’s last accepted email schedule in `/data/state/`, which survives app restarts. If SMTP delivery fails, check **Log** and select **Start** again before midnight. The retry skips recipients who already received the current schedule.
+1. **Preview tomorrow’s schedule.** Leave **Preview** enabled, select **Start**, and open **Log**. No email credentials are needed. The app stops when the check finishes.
+2. **Enable email.** In **Configuration**, enter your SMTP host, port, sender, a revocable password for a dedicated alerts mailbox, and your recipients. Disable **Preview**, save, and select **Start**. If tomorrow’s schedule has no Debren entry, a new recipient receives no email.
+3. **Schedule the checks.** Set Home Assistant’s time zone to **Europe/Sofia**, then add the [morning and evening automation](debren/DOCS.md). It also checks when Home Assistant restarts from 08:00 onward.
+4. **Retry a failed delivery.** Open **Log** to see what happened and select **Start** again before midnight. The app skips recipients who already received the current schedule.
+
+Enter credentials locally. Home Assistant masks the password in the UI and makes it readable to the app at runtime. Keep backups encrypted. The app keeps downloaded PDFs temporarily and saves delivery history in `/data/state/` across restarts.
 
 ## Run from the command line
 
