@@ -1,0 +1,74 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [3 0 R] >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 600 800] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /ToUnicode 6 0 R >>
+endobj
+5 0 obj
+<< /Length 243 >>
+stream
+BT /F1 11 Tf 30 700 Td 16 TL
+<2f303233203133202b2c2a2e2c2d2c20222321232421242224252022262922222022232123242124222425202227292222> Tj T*
+<2f303233203133202b2c2a2e2c2d20222321232421242224252022282922222022232123242124222425202324292222> Tj T*
+ET
+endstream
+endobj
+6 0 obj
+<< /Length 475 >>
+stream
+/CIDInit /ProcSet findresource begin
+12 dict begin
+begincmap
+/CMapName /Debren def
+/CMapType 2 def
+1 begincodespacerange
+<00> <ff>
+endcodespacerange
+20 beginbfchar
+<20> <0020>
+<21> <002e>
+<22> <0030>
+<23> <0031>
+<24> <0032>
+<25> <0036>
+<26> <0037>
+<27> <0038>
+<28> <0039>
+<29> <003a>
+<2a> <0411>
+<2b> <0414>
+<2c> <0415>
+<2d> <041d>
+<2e> <0420>
+<2f> <0427>
+<30> <0430>
+<31> <043e>
+<32> <0441>
+<33> <0442>
+endbfchar
+endcmap
+CMapName currentdict /CMap defineresource pop
+end end
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000328 00000 n 
+0000000622 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1148
+%%EOF
