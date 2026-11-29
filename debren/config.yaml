@@ -1,6 +1,6 @@
 name: Debren electricity alerts
 slug: debren
-version: "1.0.2"
+version: "1.0.3"
 description: Email tomorrow's planned electricity cuts in Debren.
 arch: [amd64, aarch64]
 startup: once
