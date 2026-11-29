@@ -9,8 +9,10 @@ from .pdf_parser import parse_pdf
 def subject_for(day, current, previous):
     if current == previous or (previous is None and not current):
         return None
-    title = "Планирано прекъсване на тока" if previous is None else "Актуализация на графика"
-    return f"{title} за {day:%d.%m.%Y}"
+    title = "Планирано временно прекъсване на тока"
+    if previous is not None:
+        title = f"Актуализация: {title.lower()}"
+    return f"{title} на {day:%d.%m.%Y}"
 
 
 class Checker:

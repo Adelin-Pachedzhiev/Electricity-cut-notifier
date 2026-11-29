@@ -5,15 +5,32 @@ import ssl
 
 from .scraper import SOURCE_URL
 
+ADDRESS_CHECK_URL = "https://info.ermzapad.bg/webint/vok/avplan.php?BBKING=FYI"
+
 
 def format_schedule(day, schedule):
-    lines = [f"Планирани прекъсвания на тока за утре ({day:%d.%m.%Y}) в Дебрен", ""]
+    lines = [
+        "ВЪЗМОЖНИ ВРЕМЕННИ СМУЩЕНИЯ НА ЕЛЕКТРОЗАХРАНВАНЕТО",
+        f"ДЕБРЕН · УТРЕ, {day:%d.%m.%Y}",
+    ]
     for slot in schedule:
         until = slot.end if slot.end_date == day.strftime("%d.%m.%Y") else f"{slot.end_date} {slot.end}"
         lines.append(f"Част от {slot.location}: {slot.start} – {until}")
     if not schedule:
         lines.append("В актуалния график няма посочено прекъсване за Дебрен.")
-    return "\n".join([*lines, "", f"Източник: {SOURCE_URL}"])
+    lines.extend([
+        "",
+        "Проверете дали вашият адрес е засегнат",
+        f"За проверката е необходим клиентски номер: {ADDRESS_CHECK_URL}",
+        "",
+        "Повече информация",
+        "ЕРМ Запад съобщава за планирани дейности по електроразпределителната мрежа.",
+        "Информацията е ориентировъчна. Това не означава прекъсване за цялото",
+        "населено място или за всеки адрес, нито непременно за целия посочен период.",
+        "",
+        f"Източник: {SOURCE_URL}",
+    ])
+    return "\n".join(lines)
 
 
 class EmailNotifier:
