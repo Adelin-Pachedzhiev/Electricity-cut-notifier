@@ -32,7 +32,8 @@ def delivery(options, preview):
     if not recipients or not options.get("smtp_password") or not options.get("sender"):
         raise ValueError("Configure the sender, SMTP password and recipients before disabling preview.")
     return EmailNotifier(options["smtp_server"], options["smtp_port"],
-                         options["sender"], options["smtp_password"]), recipients
+                         options["sender"], options["smtp_password"],
+                         options.get("sender_name", "Electricity Cut Alert")), recipients
 
 
 def main():

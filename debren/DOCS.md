@@ -1,7 +1,7 @@
 # Debren electricity alerts
 
 1. In the app's Configuration tab leave **Preview** enabled, save and select **Start**. Open **Log** to see the result for tomorrow in Debren. The app stops after each check. Preview needs no mail credentials.
-2. Enter the SMTP server and port (587 for STARTTLS or 465 for implicit TLS), sender address, a dedicated alerts mailbox's revocable SMTP password, and a test recipient. Enter the password in the masked app option or reference a Home Assistant secret. Supervisor makes the resolved credential available in the app's private options file. Keep backups encrypted.
+2. Enter the SMTP server and port (587 for STARTTLS or 465 for implicit TLS), sender address, a dedicated alerts mailbox's revocable SMTP password, and a test recipient. Set **sender_name** to the name residents should see, such as **Electricity Cut Alert** or **Известия за тока в Дебрен**. The sender address is visible in message details and receives replies. Enter the password in the masked app option or reference a Home Assistant secret. Supervisor makes the resolved credential available in the app's private options file. Keep backups encrypted.
 3. Disable Preview, save, and start the app manually. A message is sent only when the utility has published a matching schedule. Start again to confirm the same schedule produces no repeat email. Then configure the intended recipients.
 4. Set the Home Assistant time zone to **Europe/Sofia** and create the automation below in **Settings → Automations & scenes → Create automation → Edit in YAML**. Replace the placeholder with the installed app's full slug, shown in the app page URL, or choose the app in the action editor.
 

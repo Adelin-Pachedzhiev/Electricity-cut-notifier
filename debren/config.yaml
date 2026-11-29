@@ -1,6 +1,6 @@
 name: Debren electricity alerts
 slug: debren
-version: "1.0.0"
+version: "1.0.1"
 description: Email tomorrow's planned electricity cuts in Debren.
 arch: [amd64, aarch64]
 startup: once
@@ -9,11 +9,13 @@ options:
   preview: true
   smtp_server: smtp.gmail.com
   smtp_port: 587
+  sender_name: Electricity Cut Alert
   recipients: []
 schema:
   preview: bool
   smtp_server: str
   smtp_port: port
+  sender_name: str?
   sender: email?
   smtp_password: password?
   recipients: [email]

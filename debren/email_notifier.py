@@ -1,3 +1,4 @@
+from email.headerregistry import Address
 from email.message import EmailMessage
 import smtplib
 import ssl
@@ -16,13 +17,14 @@ def format_schedule(day, schedule):
 
 
 class EmailNotifier:
-    def __init__(self, host, port, sender, password):
+    def __init__(self, host, port, sender, password, sender_name="Electricity Cut Alert"):
+        self.from_address = Address(display_name=sender_name, addr_spec=sender)
         self.host, self.port = host, port
         self.sender, self.password = sender, password
 
     def send(self, recipient, subject, body):
         message = EmailMessage()
-        message["From"], message["To"], message["Subject"] = self.sender, recipient, subject
+        message["From"], message["To"], message["Subject"] = self.from_address, recipient, subject
         message.set_content(body)
         context = ssl.create_default_context()
         if self.port == 465:
@@ -33,4 +35,4 @@ class EmailNotifier:
             if self.port != 465:
                 connection.starttls(context=context)
             connection.login(self.sender, self.password)
-            connection.send_message(message)
+            connection.send_message(message, from_addr=self.sender)
